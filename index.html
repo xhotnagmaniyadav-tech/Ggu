@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagmani Yadav - 3D Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden; 
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #ff0080, #00ff88);
+            z-index: 1001;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        /* Navigation - Fixed for GitHub Pages */
+        nav {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 5%;
+            display: flex;
+            justify-content: center;
+        }
+        .nav-container {
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-container a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .nav-container a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #00d4ff, #ff0080);
+            transition: width 0.3s;
+        }
+        .nav-container a:hover::after {
+            width: 100%;
+        }
+        .nav-container a:hover {
+            color: #00d4ff;
+            text-shadow: 0 0 15px #00d4ff;
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0,212,255,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,0,128,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0,255,136,0.2) 0%, transparent 50%);
+            animation: bgRotate 20s linear infinite;
+        }
+        @keyframes bgRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00d4ff, #ff0080);
+            animation: float 8s infinite ease-in-out;
+            box-shadow: 0 0 20px currentColor;
+        }
+        .particle:nth-child(1) { width: 60px; height: 60px; top: 20%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 100px; height: 100px; top: 70%; right: 10%; animation-delay: 2s; animation-direction: reverse; }
+        .particle:nth-child(3) { width: 40px; height: 40px; bottom: 20%; left: 20%; animation-delay: 4s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-30px) scale(1.1); opacity: 1; }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            background: linear-gradient(45deg, #00d4ff, #ff0080, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 30px rgba(0,212,255,0.6));
+        }
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 20px #00d4ff); }
+            to { filter: drop-shadow(0 0 40px #ff0080); }
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        .cta-btn {
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #00d4ff, #ff0080);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 20px 50px rgba(0,212,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .cta-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 30px 70px rgba(0,212,255,0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 120px 5%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(45deg, #00d4ff, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4rem;
+            filter: drop-shadow(0 0 20px rgba(0,212,255,0.5));
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            background: rgba(0,212,255,0.15);
+            box-shadow: 0 40px 80px rgba(0,212,255,0.3);
+            border-color: rgba(0,212,255,0.5);
+        }
+
+        .service-icon {
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #00d4ff, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 🔥 3D Portfolio - GitHub Images Ready */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .photo-container {
+            perspective: 1200px;
+            height: 320px;
+        }
+
+        .photo-card {
+            width: 260px;
+            height: 260px;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .photo-container:hover .photo-card {
+            transform: rotateY(180deg) rotateX(20deg) rotateZ(10deg) scale(1.1);
+        }
+
+        .photo-front, .photo-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+            border: 3px solid rgba(0,212,255,0.4);
+            transition: all 0.6s;
+        }
+
+        .photo-front {
+            background: linear-gradient(145deg, #ffffff, #f0f8ff);
+        }
+
+        .photo-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+            transition: all 0.8s ease;
+        }
+
+        .photo-container:hover .photo-front img {
+            transform: scale(1.15) rotate(3deg);
+            filter: brightness(1.15) contrast(1.15);
+        }
+
+        .photo-back {
+            background: linear-gradient(145deg, #00d4ff, #ff0080);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: inset 0 0 40px rgba(255,255,255,0.3);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 2.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-item:hover {
+            transform: translateX(20px) translateY(-10px);
+            background: rgba(0,212,255,0.15);
+            box-shadow: 0 30px 60px rgba(0,212,255,0.3);
+            border-color: rgba(0,212,255,0.4);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #00d4ff, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-right: 2rem;
+            width: 70px;
+            text-align: center;
+        }
+
+        .contact-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .contact-info a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container { 
+                padding: 10px 25px; 
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .services-grid, .portfolio-grid, .contact-grid { 
+                grid-template-columns: 1fr; 
+            }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-container">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-bg"></div>
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content fade-in">
+            <h1>Developer Nagmani Yadav</h1>
+            <p>Full Stack Developer | 3D Web Experiences | Modern UI/UX</p>
+            <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                Get In Touch
+            </button>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title fade-in">My Services</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>React, Next.js, Three.js, Tailwind CSS, Node.js</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Apps</h3>
+                    <p>React Native, Flutter, Progressive Web Apps</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Backend APIs</h3>
+                    <p>Node.js, Express, MongoDB, PostgreSQL, GraphQL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title fade-in">Portfolio Showcase</h2>
+            <div class="portfolio-grid">
+                <div class="photo-container fade-in">
+                    <div class="photo-card">
+                        <div class="photo-front">
+                            <!-- ✅ GitHub Images - Upload images/ folder mein -->
+                            <img src="images/nagmani1.jpg" alt="Project 1" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=400&fit=crop&crop=face'">
+                        </div>
+                        <div class="photo-back">
+                            <h4>E-Commerce Platform</h4>
+                            <p>Full Stack Store with 3D Product Viewer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="photo-container fade-in">
+                    <div class="photo-card">
+                        <div class="photo-front">
+                            <img src="images/nagmani2.jpg" alt="Project 2" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=400&fit=crop&crop=face'">
+                        </div>
+                        <div class="photo
